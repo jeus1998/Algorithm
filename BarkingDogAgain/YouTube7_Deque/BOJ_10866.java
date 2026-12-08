@@ -1,0 +1,69 @@
+package BarkingDogAgain.YouTube7_Deque;
+
+/**
+ * 덱 [실버4]
+ */
+import java.io.*;
+import java.util.*;
+public class BOJ_10866 {
+	public static void main(String[] args) throws IOException {
+		var br = new BufferedReader(new InputStreamReader(System.in));
+		int n = Integer.parseInt(br.readLine()); // 명령어의 개수
+		var deque = new ArrayDeque<Integer>();
+		var sb = new StringBuilder();
+		while(n-- > 0) {
+			var st = new StringTokenizer(br.readLine());
+			switch(st.nextToken()) {
+				case "push_front" -> {
+					deque.addFirst(Integer.parseInt(st.nextToken()));
+				}
+				case "push_back" -> {
+					deque.addLast(Integer.parseInt(st.nextToken()));
+				}
+				case "pop_front" -> {
+					if(deque.isEmpty()) sb.append("-1");
+					else sb.append(deque.pollFirst());
+					sb.append("\n");
+				}
+				case "pop_back" -> {
+					if(deque.isEmpty()) sb.append("-1");
+					else sb.append(deque.pollLast());
+					sb.append("\n");
+				}
+				case "size" -> {
+					sb.append(deque.size());
+					sb.append("\n");
+				}
+				case "empty" -> {
+					if(deque.isEmpty()) sb.append("1");
+					else sb.append("0");
+					sb.append("\n");
+				}
+				case "front" -> {
+					if(deque.isEmpty()) sb.append("-1");
+					else sb.append(deque.peekFirst());
+					sb.append("\n");
+				}
+				case "back" -> {
+					if(deque.isEmpty()) sb.append("-1");
+					else sb.append(deque.peekLast());
+					sb.append("\n");
+				}
+				default -> {
+					throw new IllegalArgumentException("invalid input");
+				}
+			}
+		}
+		System.out.println(sb);
+	}
+}
+/*
+push_front X: 정수 X를 덱의 앞에 넣는다.
+push_back X: 정수 X를 덱의 뒤에 넣는다.
+pop_front: 덱의 가장 앞에 있는 수를 빼고, 그 수를 출력한다. 만약, 덱에 들어있는 정수가 없는 경우에는 -1을 출력한다.
+pop_back: 덱의 가장 뒤에 있는 수를 빼고, 그 수를 출력한다. 만약, 덱에 들어있는 정수가 없는 경우에는 -1을 출력한다.
+size: 덱에 들어있는 정수의 개수를 출력한다.
+empty: 덱이 비어있으면 1을, 아니면 0을 출력한다.
+front: 덱의 가장 앞에 있는 정수를 출력한다. 만약 덱에 들어있는 정수가 없는 경우에는 -1을 출력한다.
+back: 덱의 가장 뒤에 있는 정수를 출력한다. 만약 덱에 들어있는 정수가 없는 경우에는 -1을 출력한다.
+ */
